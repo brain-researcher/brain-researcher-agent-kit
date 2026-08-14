@@ -56,6 +56,14 @@ The plugin adds **~0 always-on tokens**. `brain-researcher` is an HTTP MCP
 server whose tool schemas are resolved at runtime and support MCP tool-search
 deferral, so its (large) tool surface is not loaded into every turn.
 
+## Skill distribution boundary
+
+This plugin is a connector only: its manifest supplies the hosted MCP
+connection and does not declare, install, or update repository-root `skills/`
+bundles. Install or copy a portable skill through the active client's own skill
+distribution mechanism, then let that skill discover the live MCP contract at
+runtime. Installing the connector alone does not make a root skill available.
+
 ## Other clients
 
 For Cursor, Codex CLI, Windsurf, the `claude mcp add` CLI path, and the
