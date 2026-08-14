@@ -6,6 +6,7 @@ abstract: >-
   and evaluation rubrics for the Brain Researcher research-agent stack.
 type: software
 version: "0.3.0"
+date-released: 2026-08-14
 authors:
   - family-names: "Chen"
     given-names: "Zijiao"
