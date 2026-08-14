@@ -1,6 +1,6 @@
 # Release notes
 
-## v0.3.0 (unreleased)
+## v0.3.0 (released 2026-08-14)
 
 This release adds `brain-autoresearch-loop`, a portable thin-client workflow
 for live contract discovery, Goal/CandidateBundle handoff, reward-blind Society
