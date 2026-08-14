@@ -27,6 +27,7 @@ direct MCP sequence and hard rule here instead of skipping the checkpoint.
 | Final research report generation | `final-report-gate` | `grounding_gate_evidence_basis` -> `scientific_report_generate` | If the evidence basis is weak or unresolved, block polished report emission and return a degraded handoff. |
 | Cross-tool artifact handoff | `cross-tool-provenance-handoff` | `run_bundle_get` / `run_scorecard` -> downstream report or review tool | Preserve `run_id`, artifact checksum, profile id, and consumed-by relationships across steps. |
 | Tool or contract mismatch | `mcp-contract-drift-debugging` | `server_info` -> inspect `contract_version`, `stable_tools`, and `deprecated_tools`; then `tool_search` / `tool_get` | Do not call tools from memory when the live server surface disagrees with the template. |
+| Create, resume, or close a human-gated AutoResearch Goal | `brain-autoresearch-loop` | `server_info` -> `tool_search` / `tool_get` to discover the loop-profile reader and lifecycle -> read `codex_autoresearch_v1` -> follow server-issued actions | This route alone requires contract `>= 2026-07-31`. Prepare only at `DISCOVERING` after following `next_action` from `TASK_DRAFT`; only `candidate_ready` may enter Society or human gates. |
 | Demo fixture capture for this kit | `demo-fixture-capture-redaction` | live capture -> redact -> JSON check -> `python -m evals.runner --all` | Public fixtures must not preserve local paths, local MCP server names, or client-specific MCP prefixes. |
 
 Always enforce these hard rules, even outside explicit skill use:

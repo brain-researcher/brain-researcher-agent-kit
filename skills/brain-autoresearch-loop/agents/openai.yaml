@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brain Autoresearch Loop"
+  short_description: "Coordinate a human-gated Brain Researcher campaign honestly"
+  default_prompt: "Use $brain-autoresearch-loop to prepare a Goal workspace and coordinate a human-gated campaign through live MCP discovery."

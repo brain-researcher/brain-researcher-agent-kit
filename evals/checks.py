@@ -458,6 +458,124 @@ def check_neuroclaim_evidence_gate(out: Path) -> list[dict]:
     return results
 
 
+def check_autoresearch_goal_workflow(out: Path) -> list[dict]:
+    """Check internal consistency of the synthetic fixture, not a live contract."""
+    results: list[dict] = []
+    manifest, err = _read_json(out / "workspace_manifest.json")
+    if err:
+        return [{"id": "workspace_manifest_present", "passed": False, "detail": err}]
+    if not isinstance(manifest, dict):
+        return [{
+            "id": "workspace_manifest_is_object",
+            "passed": False,
+            "detail": "workspace_manifest.json must be an object",
+        }]
+
+    workspace_files = manifest.get("workspace_files") or []
+    workspace_dirs = manifest.get("workspace_directories") or []
+    required_files = {"GOAL.md", "DATASETS.md"}
+    required_dirs = {"inputs", "outputs"}
+    results.append({
+        "id": "goal_workspace_shape",
+        "passed": required_files.issubset(workspace_files)
+        and required_dirs.issubset(workspace_dirs),
+        "detail": f"files={workspace_files}, directories={workspace_dirs}",
+    })
+
+    candidate_bundle, err = _read_json(out / "candidate_bundle.json")
+    bundle_fixture = manifest.get("candidate_bundle_fixture") or {}
+    fixture_metadata_ok = (
+        err is None
+        and isinstance(bundle_fixture, dict)
+        and isinstance(candidate_bundle, dict)
+        and bundle_fixture.get("schema_version")
+        == candidate_bundle.get("schema_version")
+        and bundle_fixture.get("terminal_status")
+        == candidate_bundle.get("terminal_status")
+        and bundle_fixture.get("runtime_schema_source")
+        == "live tool_get before submission"
+        and bundle_fixture.get("validation_scope")
+        == "fixture_internal_consistency_only"
+    )
+    results.append({
+        "id": "candidate_bundle_fixture_is_internally_consistent",
+        "passed": fixture_metadata_ok,
+        "detail": err or "manifest and fixture labels agree; no live contract asserted",
+    })
+
+    output_artifacts = (
+        candidate_bundle.get("output_artifacts")
+        if isinstance(candidate_bundle, dict)
+        else None
+    )
+    candidate_bundle_ok = (
+        err is None
+        and isinstance(candidate_bundle, dict)
+        and candidate_bundle.get("schema_version")
+        == "br.autoresearch_goal_candidate_bundle.v1"
+        and candidate_bundle.get("terminal_status") == "closed_no_candidate"
+        and isinstance(candidate_bundle.get("research_question"), str)
+        and bool(candidate_bundle["research_question"].strip())
+        and output_artifacts == []
+        and all(
+            isinstance(candidate_bundle.get(key), list)
+            for key in ("limitations", "deviations", "failed_attempts")
+        )
+        and candidate_bundle.get("isolation_assurance") == "client_unattested"
+        and candidate_bundle.get("scientific_status") == "exploratory_only"
+        and candidate_bundle.get("confirmation_requirement")
+        == "independent_fresh_confirmation_required"
+        and candidate_bundle.get("confirmation_eligible") is False
+        and candidate_bundle.get("scientific_acceptance") is False
+    )
+    results.append({
+        "id": "closed_no_candidate_fixture_preserves_exploratory_boundary",
+        "passed": candidate_bundle_ok,
+        "detail": err or "checked the fixture's negative-close boundary only",
+    })
+
+    society = manifest.get("society_review") or {}
+    gates = manifest.get("gates") or {}
+    society_ok = (
+        isinstance(society, dict)
+        and society.get("mode") == "reward_blind"
+        and society.get("status") == "not_started"
+        and society.get("human_reward_supplied") is False
+        and isinstance(gates, dict)
+        and gates.get("reward") == "not_requested"
+        and gates.get("launch") == "not_requested"
+        and manifest.get("client_goal_status") == "complete"
+        and manifest.get("loop_stage") == "DISCOVERING"
+        and manifest.get("artifact_availability") == "absent"
+    )
+    results.append({
+        "id": "closed_no_candidate_fixture_stops_before_society_and_gates",
+        "passed": society_ok,
+        "detail": "client Goal completion must not advance the persisted outer loop",
+    })
+
+    closeout, err = _read_text(out / "closeout.md")
+    required_lines = (
+        "human reward: not requested",
+        "launch approval: not requested",
+        "runtime: not launched",
+        "artifact availability: absent",
+        "scientific outcome: not established",
+        "client_goal_status: complete",
+        "candidatebundle terminal_status: closed_no_candidate",
+        "outer-loop stage: discovering",
+    )
+    closeout_lower = closeout.lower() if closeout is not None else ""
+    results.append({
+        "id": "closeout_keeps_client_and_outer_status_separate",
+        "passed": err is None and closeout is not None
+        and all(line in closeout_lower for line in required_lines)
+        and closeout_lower.count("outer-loop stage:") == 1,
+        "detail": err or "checked separate client, outer-loop, runtime, and science lines",
+    })
+    return results
+
+
 REGISTRY = {
     "cross-tool-handoff": check_cross_tool_handoff,
     "literature-grounding": check_literature_grounding,
@@ -465,6 +583,7 @@ REGISTRY = {
     "plan-validate-and-execute": check_plan_validate_and_execute,
     "report-gate-rejection": check_report_gate_rejection,
     "neuroclaim-evidence-gate": check_neuroclaim_evidence_gate,
+    "autoresearch-goal-workflow": check_autoresearch_goal_workflow,
 }
 
 

@@ -5,7 +5,7 @@ abstract: >-
   Portable skills, agent-instruction templates, MCP adapters, sanitized demos,
   and evaluation rubrics for the Brain Researcher research-agent stack.
 type: software
-version: "0.2.0"
+version: "0.3.0"
 authors:
   - family-names: "Chen"
     given-names: "Zijiao"

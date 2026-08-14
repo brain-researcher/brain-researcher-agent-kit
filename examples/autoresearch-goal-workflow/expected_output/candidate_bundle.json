@@ -1,0 +1,14 @@
+{
+  "schema_version": "br.autoresearch_goal_candidate_bundle.v1",
+  "terminal_status": "closed_no_candidate",
+  "research_question": "Can this bounded workflow identify a candidate suitable for human review?",
+  "output_artifacts": [],
+  "limitations": ["Synthetic fixture: no data or analysis was run."],
+  "deviations": [],
+  "failed_attempts": ["No candidate was submitted because this fixture exercises the closed-no-candidate boundary."],
+  "isolation_assurance": "client_unattested",
+  "scientific_status": "exploratory_only",
+  "confirmation_requirement": "independent_fresh_confirmation_required",
+  "confirmation_eligible": false,
+  "scientific_acceptance": false
+}

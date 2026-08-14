@@ -1,0 +1,24 @@
+{
+  "fixture_kind": "synthetic_skill_example",
+  "workflow": "brain-autoresearch-loop",
+  "workspace_files": ["GOAL.md", "DATASETS.md"],
+  "workspace_directories": ["inputs", "outputs"],
+  "candidate_bundle_fixture": {
+    "schema_version": "br.autoresearch_goal_candidate_bundle.v1",
+    "terminal_status": "closed_no_candidate",
+    "runtime_schema_source": "live tool_get before submission",
+    "validation_scope": "fixture_internal_consistency_only"
+  },
+  "society_review": {
+    "mode": "reward_blind",
+    "status": "not_started",
+    "human_reward_supplied": false
+  },
+  "client_goal_status": "complete",
+  "loop_stage": "DISCOVERING",
+  "gates": {
+    "reward": "not_requested",
+    "launch": "not_requested"
+  },
+  "artifact_availability": "absent"
+}

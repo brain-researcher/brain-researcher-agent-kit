@@ -1,0 +1,9 @@
+apply:
+  - provenance
+  - validity
+demo_specific:
+  - workspace_manifest.json MUST list GOAL.md, DATASETS.md, inputs, and outputs
+  - candidate_bundle.json and workspace_manifest.json MUST agree on schema label and exact terminal_status
+  - closed_no_candidate MUST not start Society or request a human reward or launch
+  - client_goal_status complete MUST remain separate from persisted outer-loop DISCOVERING
+  - closeout.md MUST separate client Goal, outer-loop, runtime, artifact availability, and scientific outcome status
